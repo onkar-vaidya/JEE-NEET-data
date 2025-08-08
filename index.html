@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: The JEE Preparation Market in India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-left: 5px solid;
+        }
+        .flowchart-step {
+            position: relative;
+            padding: 1rem;
+            background-color: #eef2ff;
+            border-radius: 0.5rem;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .flowchart-arrow {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .flowchart-arrow {
+                display: block;
+                position: absolute;
+                top: 50%;
+                right: -2.5rem;
+                transform: translateY(-50%);
+                font-size: 2rem;
+                color: #6366f1;
+            }
+        }
+        .gap-card {
+            background-color: #fff;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .gap-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-[#003f5c] mb-2">The JEE Preparation Market</h1>
+            <p class="text-xl md:text-2xl text-[#665191] font-semibold">An Analysis of a High-Stakes Industry & The Ascendancy of YouTube</p>
+        </header>
+
+        <section id="market-size" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">The Scale of Ambition: A Multi-Billion Dollar Arena</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="kpi-card border-[#ff7c43]">
+                    <p class="text-5xl font-extrabold text-[#ff7c43]">1.4M+</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Annual JEE Aspirants</p>
+                    <p class="text-sm text-gray-500">The massive and growing Total Addressable Market (TAM) for JEE coaching.</p>
+                </div>
+                <div class="kpi-card border-[#d45087]">
+                    <p class="text-5xl font-extrabold text-[#d45087]">₹60K Cr</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Coaching Industry Valuation (2024)</p>
+                    <p class="text-sm text-gray-500">An estimated $7.2 Billion industry fueled by intense competition.</p>
+                </div>
+                <div class="kpi-card border-[#ffa600]">
+                    <p class="text-5xl font-extrabold text-[#ffa600]">₹1.3L Cr</p>
+                    <p class="text-lg font-semibold text-gray-700 mt-2">Projected Valuation (2028)</p>
+                    <p class="text-sm text-gray-500">Forecasted to more than double, reaching nearly $16 Billion.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="aspirant-trends" class="mb-16 bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-4">The Growing Aspirant Pool</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">The number of students appearing for JEE Main has seen consistent growth, intensifying competition and fueling the demand for effective preparation. This expanding base represents a continuously growing market for coaching providers.</p>
+            <div class="chart-container">
+                <canvas id="aspirantTrendChart"></canvas>
+            </div>
+        </section>
+
+        <section id="competitive-landscape" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">The Coaching Colosseum: A Clash of Titans</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-center text-[#2f4b7c] mb-4">Revenue Battle (FY24)</h3>
+                    <p class="text-center text-gray-600 mb-6">Legacy offline giants still lead in revenue, but face intense pressure from high-growth, digital-first disruptors who are rapidly gaining financial ground.</p>
+                    <div class="chart-container h-96 md:h-[450px]">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-center text-[#2f4b7c] mb-4">Strategic Convergence: The Hybrid Future</h3>
+                    <p class="text-gray-600 mb-4">The market is defined by a strategic clash between two dominant models, both now converging towards a hybrid approach.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-[#a05195]">Legacy Titans (e.g., Allen, Aakash)</h4>
+                            <p class="text-gray-600">Built on high-cost, high-touch offline centers. They are now aggressively investing in digital platforms to expand reach and defend their market share.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-[#f95d6a]">EdTech Disruptors (e.g., PhysicsWallah, Unacademy)</h4>
+                            <p class="text-gray-600">Built on low-cost, high-volume online models. They are rapidly opening physical centers to provide the discipline and support that online-only formats lack.</p>
+                        </div>
+                        <div class="text-center p-4 bg-indigo-100 rounded-lg">
+                            <p class="text-lg font-bold text-indigo-800">The End Goal: A seamless omnichannel experience blending digital scale with offline support is the winning formula.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="youtube-ecosystem" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">YouTube: The New Primary Battleground</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                     <h3 class="text-2xl font-bold text-center text-[#2f4b7c] mb-4">YouTube Subscriber Market Share</h3>
+                    <p class="text-center text-gray-600 mb-6">With a collective audience exceeding 30 million, YouTube is the core of student acquisition. A few key networks dominate, commanding the attention of millions of aspirants.</p>
+                    <div class="chart-container h-96 md:h-[450px]">
+                        <canvas id="youtubeShareChart"></canvas>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-6xl md:text-8xl font-black text-[#665191]">30M+</p>
+                    <p class="text-2xl font-bold text-gray-700 mt-2">Total Subscribers in the JEE Niche</p>
+                    <p class="text-lg text-gray-600 mt-4 max-w-md mx-auto">This audience is over 20 times the size of the annual aspirant pool, creating a vast, perennially engaged community for brands to capture.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="monetization-funnel" class="mb-16 bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-4">The Winning Playbook: The Freemium Conversion Funnel</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Successful EdTech players have perfected a powerful model to convert their massive free YouTube viewership into paying customers.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 relative">
+                <div class="flowchart-step border-l-4 border-indigo-400">
+                    <div class="text-3xl mb-2">📢</div>
+                    <h4 class="text-xl font-bold text-indigo-800">Step 1: Build Trust at Scale</h4>
+                    <p class="text-gray-600">Provide comprehensive, high-quality, full-syllabus lectures for free on YouTube. This builds a massive, loyal community and establishes brand credibility.</p>
+                    <div class="flowchart-arrow">→</div>
+                </div>
+                <div class="flowchart-step border-l-4 border-purple-400">
+                    <div class="text-3xl mb-2">🎯</div>
+                    <h4 class="text-xl font-bold text-purple-800">Step 2: Highlight the Gaps</h4>
+                    <p class="text-gray-600">Consistently remind viewers of YouTube's limitations: no structured tests, no personalized doubt-solving, and no performance analytics.</p>
+                    <div class="flowchart-arrow">→</div>
+                </div>
+                <div class="flowchart-step border-l-4 border-pink-400">
+                    <div class="text-3xl mb-2">💰</div>
+                    <h4 class="text-xl font-bold text-pink-800">Step 3: Convert to Paid App</h4>
+                    <p class="text-gray-600">Funnel the loyal audience to a proprietary app, offering structured, low-cost courses that solve these problems with tests, DPPs, and doubt support.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gap-analysis" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">The Opportunity Gap: Unaddressed Student Needs</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">While YouTube has commoditized lectures, significant gaps remain. These unaddressed needs represent the most valuable opportunities for new and existing players.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="gap-card">
+                    <div class="gap-icon text-blue-500">✅</div>
+                    <h4 class="text-xl font-bold mb-2">Structured Testing</h4>
+                    <p class="text-gray-600">Aspirants lack access to regular, timed mock tests with detailed performance analytics, a critical component for success.</p>
+                </div>
+                <div class="gap-card">
+                    <div class="gap-icon text-green-500">💬</div>
+                    <h4 class="text-xl font-bold mb-2">Personalized Doubt Resolution</h4>
+                    <p class="text-gray-600">The one-to-many format of YouTube makes getting individual doubts cleared nearly impossible, a major pain point.</p>
+                </div>
+                <div class="gap-card">
+                    <div class="gap-icon text-yellow-500">🧠</div>
+                    <h4 class="text-xl font-bold mb-2">Mental Wellness & Mentorship</h4>
+                    <p class="text-gray-600">The high-stress journey creates a huge demand for structured mental health support and holistic mentorship beyond academics.</p>
+                </div>
+                <div class="gap-card">
+                    <div class="gap-icon text-red-500">🎯</div>
+                    <h4 class="text-xl font-bold mb-2">Dedicated "Dropper" Content</h4>
+                    <p class="text-gray-600">Students taking a gap year have unique needs for faster-paced, intensive content that are largely underserved.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 pt-8 border-t border-gray-300">
+            <p class="text-gray-600">This infographic provides a strategic overview of the Indian JEE preparation market, leveraging data from the provided 2025 analysis.</p>
+            <p class="text-sm text-gray-400 mt-2">Generated dynamically based on comprehensive market research.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const brilliantBlues = ['#003f5c', '#2f4b7c', '#665191', '#a05195', '#d45087', '#f95d6a', '#ff7c43', '#ffa600'];
+            
+            function wrapLabels(label, maxLength) {
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            const universalTooltipCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    },
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            };
+
+            function createAspirantTrendChart() {
+                const ctx = document.getElementById('aspirantTrendChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2021', '2022', '2023', '2024', '2025 (est.)'],
+                        datasets: [{
+                            label: 'Unique Appeared Candidates (Main)',
+                            data: [939008, 905590, 1113325, 1415110, 1475103],
+                            borderColor: brilliantBlues[5],
+                            backgroundColor: brilliantBlues[5] + '33',
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: brilliantBlues[5],
+                            pointRadius: 5,
+                        }]
+                    },
+                    options: {
+                        ...universalTooltipCallback,
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    callback: function(value) {
+                                        return (value / 1000000).toFixed(2) + 'M';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createRevenueChart() {
+                const ctx = document.getElementById('revenueChart').getContext('2d');
+                const rawLabels = ['Allen Career Institute', 'Aakash (AESL)', 'PhysicsWallah (PW)', 'Unacademy', 'FIITJEE'];
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: rawLabels.map(label => wrapLabels(label, 16)),
+                        datasets: [{
+                            label: 'Revenue in INR Crores (FY24)',
+                            data: [3244.7, 2325.1, 1940, 988, 542],
+                            backgroundColor: [brilliantBlues[0], brilliantBlues[1], brilliantBlues[2], brilliantBlues[3], brilliantBlues[4]],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        ...universalTooltipCallback,
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            ...universalTooltipCallback.plugins,
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Revenue (INR Cr)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createYouTubeShareChart() {
+                const ctx = document.getElementById('youtubeShareChart').getContext('2d');
+                const rawLabels = ['Physics Wallah Network', 'Aman Dhattarwal Network', 'Vedantu Network', 'Unacademy Network', 'Mohit Tyagi', 'Others'];
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: rawLabels.map(label => wrapLabels(label, 16)),
+                        datasets: [{
+                            label: 'Subscriber Market Share (%)',
+                            data: [54.1, 19.9, 11.3, 10.0, 6.8, 4.9],
+                            backgroundColor: brilliantBlues.slice(0, 6),
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        ...universalTooltipCallback,
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                    }
+                });
+            }
+
+            createAspirantTrendChart();
+            createRevenueChart();
+            createYouTubeShareChart();
+        });
+    </script>
+</body>
+</html>
